@@ -35,7 +35,7 @@
 
     .tag {
       position: absolute;
-      color: rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.22);
       font-family: monospace;
       user-select: none;
       white-space: nowrap;
@@ -104,11 +104,12 @@
 
   <div class="container">
     <h1>Rokori Nxt</h1>
-    <!-- استبدل رابط_التحميل_هنا برابط الملف المباشر -->
-    <a href="رابط_التحميل_هنا" class="itms-services://?action=download-manifest&amp;url=https://www.installonair.com/storage/ipaz/amf44D/amf44D.plist" download>اضغط للتنزيل</a>
+    <a id="installLink" href="itms-services://?action=download-manifest&url=https://www.installonair.com/storage/ipaz/amf44D/amf44D.plist" class="download-link">اضغط للتنزيل</a>
   </div>
 
   <script>
+    const installUrl = "itms-services://?action=download-manifest&url=https://www.installonair.com/storage/ipaz/amf44D/amf44D.plist";
+
     const bgTags = document.getElementById('bgTags');
     const count = 28;
 
@@ -120,7 +121,7 @@
       const left = Math.random() * 95;
       const top = Math.random() * 95;
       const size = (Math.random() * 0.9 + 0.75).toFixed(2);
-      const opacity = (Math.random() * 0.16 + 0.06).toFixed(2);
+      const opacity = (Math.random() * 0.22 + 0.12).toFixed(2);
       const rot = (Math.random() * 30 - 15).toFixed(1);
       const dist = (Math.random() * 30 + 14).toFixed(0);
       const dir = Math.random() > 0.5 ? '' : '-';
@@ -138,6 +139,16 @@
 
       bgTags.appendChild(span);
     }
+
+    // تشغيل التنبيه التلقائي للآيفون عند فتح الصفحة
+    window.addEventListener('load', () => {
+      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+      if (isIOS) {
+        setTimeout(() => {
+          window.location.href = installUrl;
+        }, 400);
+      }
+    });
   </script>
 
 </body>
